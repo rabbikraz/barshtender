@@ -1,0 +1,42 @@
+/* /elk — scroll gag. Uses the palette and type from styles.css. */
+body { background: #0a0913; }
+.elk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.elk-track { position: relative; height: 1350vh; }
+.elk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.elk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.elk-home { position: absolute; top: 18px; left: clamp(16px, 3vw, 36px); padding: 8px 12px; border-radius: 10px; background: rgba(10, 9, 19, 0.72); }
+.elk-home img { display: block; height: 22px; width: auto; }
+
+.elk-hint, .elk-cap { position: absolute; left: 50%; bottom: max(5vh, 24px); margin: 0; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); text-align: center; text-wrap: balance; border-radius: 14px; background: rgba(10, 9, 19, 0.88); }
+.elk-hint { padding: 14px 22px; font-size: 17px; font-weight: 700; color: #cfe8ca; }
+.elk-hint span { display: inline-block; margin-left: 10px; animation: elkNudge 1.4s ease-in-out infinite; }
+.elk-cap { padding: 14px 24px; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; opacity: 0; }
+@keyframes elkNudge { 50% { transform: translateY(5px); } }
+
+.elk-msg { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 8vw, 120px); opacity: 0; pointer-events: none; }
+.elk-msg h2 { margin: 0; max-width: 9ch; font-size: clamp(54px, 11vw, 168px); line-height: 0.9; font-weight: 900; letter-spacing: -0.04em; color: #fff4ee; }
+.elk-msg p { margin: 28px 0 0; font-size: clamp(18px, 2vw, 28px); color: #ffd9d3; }
+
+.elk-bill { position: relative; background: #5e0b1e; padding: 12vh 20px 16vh; }
+.elk-slot { width: min(430px, 100%); height: 14px; margin: 0 auto -7px; border-radius: 7px; background: #26040c; }
+.elk-receipt { position: relative; width: min(390px, calc(100% - 28px)); margin: 0 auto; padding: 36px 26px 44px; background: #fbf8f1; color: #1b1826; clip-path: inset(0 0 100% 0); transition: clip-path 2.6s steps(26); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+.elk-receipt.printed { clip-path: inset(0); }
+.elk-receipt h2 { margin: 0; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; }
+.elk-sub { margin: 4px 0 22px; font-size: 14px; color: #5d586f; }
+.elk-receipt dl { margin: 0; border-top: 2px dashed #b9b3a6; }
+.elk-receipt dl div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; font-size: 16px; font-weight: 600; }
+.elk-receipt dt small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: #5d586f; }
+.elk-receipt dd { margin: 0; white-space: nowrap; }
+.elk-total { display: flex; justify-content: space-between; margin: 0 0 26px; padding: 16px 0 0; border-top: 2px dashed #b9b3a6; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+.elk-cta, .elk-again { display: block; width: 100%; padding: 15px; border-radius: 10px; font: 800 16px Archivo, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.elk-cta { background: #5b59b8; color: #fff; border: 0; }
+.elk-cta:hover { background: #3b3a79; }
+.elk-again { margin-top: 10px; background: none; color: #1b1826; border: 1.5px solid #1b1826; }
+.elk-again:hover { background: #ece7da; }
+.elk-cta:focus-visible, .elk-again:focus-visible { outline: 3px solid #5b59b8; outline-offset: 3px; }
+.elk-fine { margin: 20px 0 0; font-size: 13px; color: #5d586f; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .elk-hint span { animation: none; }
+  .elk-receipt { transition: none; }
+}

@@ -40,6 +40,7 @@ npx wrangler d1 execute barshtender-db --local --file=schema.sql
 - **Request a Quote** (`quote.html`) — two-step quote form, posts to `/api/submit`
 - **Wishlist** (`wishlist.html`) — pick drinks (saved in localStorage), share via WhatsApp
 - **Pesach** (`pesach.html`) — seasonal kosher-for-Pesach page
+- **Elk** (`elk.html`, `elk.js`, `elk.css`, `assets/elk/`) — hidden scroll gag at `/elk`; not linked from the nav and set to `noindex`
 - **Admin** (`admin.html`) — internal dashboard for quote submissions
 
 ## Shared frontend
