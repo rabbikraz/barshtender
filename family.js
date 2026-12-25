@@ -45,6 +45,7 @@
     });
     return out;
   }
+  function shortName(p) { return p.short || p.name.split(/[ ,(]/)[0]; }
   function tierOf(p) { return p.living ? 'living' : p.tier; }
   function subline(p) { return p.living ? (p.role ? p.role + ' · Living' : 'Living') : (p.years ? p.years + ' · ' : '') + TIER[p.tier]; }
 
@@ -123,15 +124,71 @@
     document.getElementById('centerName').textContent = c.name;
     var hint = document.getElementById('centerHint');
     var alone = Object.keys(pos).length === 1;
-    hint.textContent = alone ? 'We do not have parents or children recorded for ' + c.name.split(' ')[0] + ' yet. Open the name to see husband, wife, brothers and sisters.' : 'Parents run to the right, children to the left. Choose any name to see the evidence or to put that person at the center.';
+    hint.textContent = 'Every generation we know for ' + shortName(c) + '. Parents run to the right, children to the left. Swipe sideways to see it all.';
+    chart.parentNode.hidden = alone; hint.hidden = alone;
     document.getElementById('centerReset').hidden = center === 'leibel';
     var frame = chart.parentNode, node = chart.querySelector('.is-center');
     if (node) frame.scrollLeft = Math.max(0, node.offsetLeft - (frame.clientWidth - NODE_W) / 2 + 26);
   }
 
+  /* ---------- family view: parents above, husband or wife beside, children below ---------- */
+  var unit = document.getElementById('unitRoot');
+  function parentsOf(id) { var p = byId[id]; return [p.father, p.mother].filter(function (x) { return x && byId[x]; }); }
+  function pcard(id, label) {
+    var p = byId[id];
+    var b = el('button', { type: 'button', class: 'fam-card ' + (p.living ? 'is-living' : 't-' + p.tier) });
+    if (label) b.appendChild(el('span', { class: 'fam-card-label' }, label));
+    b.appendChild(el('b', null, p.name));
+    b.appendChild(el('small', null, p.living ? 'Living' : (p.years ? p.years + ' · ' : '') + TIER[p.tier]));
+    b.addEventListener('click', function () { setCenter(id); unit.scrollIntoView({ block: 'start' }); });
+    return b;
+  }
+  function row(title, ids, labelFor, cls) {
+    if (!ids.length) return;
+    var sec = el('div', { class: 'fam-row' });
+    sec.appendChild(el('p', { class: 'fam-row-title' }, title));
+    var grid = el('div', { class: 'fam-cards ' + (cls || '') });
+    ids.forEach(function (id) { grid.appendChild(pcard(id, labelFor ? labelFor(id) : '')); });
+    sec.appendChild(grid);
+    unit.appendChild(sec);
+  }
+  function partnerWord(a, b) { return /^Engaged/.test(byId[a].role || '') || /^Engaged/.test(byId[b].role || '') ? 'Engaged to' : 'Married to'; }
+  function drawUnit() {
+    var p = byId[center];
+    unit.textContent = '';
+    var par = parentsOf(center), gp = [];
+    par.forEach(function (x) { parentsOf(x).forEach(function (g) { gp.push(g); }); });
+    row('Grandparents', gp, function (g) { var via = par.filter(function (x) { return parentsOf(x).indexOf(g) >= 0; })[0]; return via === p.father ? "Father's side" : "Mother's side"; });
+    row('Parents', par, function (x) { return x === p.father ? 'Father' : 'Mother'; });
+
+    var mid = el('div', { class: 'fam-row' });
+    var couple = el('div', { class: 'fam-couple' });
+    var me = el('div', { class: 'fam-me ' + (p.living ? 'is-living' : 't-' + p.tier) });
+    me.appendChild(el('span', { class: 'fam-card-label' }, 'At the center'));
+    me.appendChild(el('b', null, p.name));
+    if (p.hebrew) me.appendChild(el('span', { class: 'heb', lang: 'he', dir: 'rtl' }, p.hebrew));
+    me.appendChild(el('small', null, subline(p)));
+    var ev = el('button', { type: 'button', class: 'fam-me-btn' }, p.living ? 'More about ' + shortName(p) : 'Story and evidence');
+    ev.addEventListener('click', function () { openPerson(center); });
+    me.appendChild(ev);
+    couple.appendChild(me);
+    (spouses[center] || []).forEach(function (sid) { couple.appendChild(pcard(sid, partnerWord(center, sid))); });
+    mid.appendChild(couple);
+    unit.appendChild(mid);
+
+    row('Brothers and sisters', siblings(center), function (c) { var sp = (spouses[c] || [])[0]; return sp ? 'with ' + byId[sp].name : ''; }, 'is-compact');
+    var ch = kids[center] || [];
+    row('Children', ch, function (c) { var sp = (spouses[c] || [])[0]; return sp ? 'with ' + byId[sp].name : ''; }, 'is-compact');
+    var gk = [];
+    ch.forEach(function (c) { (kids[c] || []).forEach(function (g) { if (gk.indexOf(g) < 0) gk.push(g); }); });
+    row('Grandchildren', gk, function (g) { var via = ch.filter(function (c) { return (kids[c] || []).indexOf(g) >= 0; })[0]; return 'child of ' + shortName(byId[via]); }, 'is-compact');
+    if (!par.length && !ch.length && !(spouses[center] || []).length) unit.appendChild(el('p', { class: 'fam-chart-note' }, 'We do not have family links recorded for ' + shortName(p) + ' yet.'));
+  }
+
   function setCenter(id, quiet) {
     if (!byId[id]) return;
     center = id;
+    drawUnit();
     drawChart();
     if (!quiet) { try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; } }
   }
@@ -176,8 +233,9 @@
     results.textContent = '';
     if (it.id) {
       card.hidden = true;
+      input.value = '';
       setCenter(it.id);
-      document.getElementById('chart').scrollIntoView();
+      unit.scrollIntoView({ block: 'start' });
       return;
     }
     var e = it.entry;
@@ -255,8 +313,8 @@
     (kids[id] || []).forEach(function (cid) { var b = kinButton(cid, 'Child'); if (b) kin.appendChild(b); });
     if (kin.children.length) body.appendChild(kin);
     if (id !== center) {
-      var cb = el('button', { type: 'button', class: 'fam-center-btn' }, 'Put ' + p.name.split(/[ ,(]/)[0] + ' at the center of the chart');
-      cb.addEventListener('click', function () { closeSheet(); setCenter(id); document.getElementById('chart').scrollIntoView(); });
+      var cb = el('button', { type: 'button', class: 'fam-center-btn' }, 'Put ' + shortName(p) + ' at the center of the chart');
+      cb.addEventListener('click', function () { closeSheet(); setCenter(id); unit.scrollIntoView({ block: 'start' }); });
       body.appendChild(cb);
     }
 
@@ -289,7 +347,7 @@
     text.appendChild(el('span', { class: 'fam-tag ' + s.tier }, s.kicker + ' · ' + TIER[s.tier]));
     text.appendChild(el('h3', null, s.title));
     s.body.forEach(function (par) { text.appendChild(el('p', null, par)); });
-    var more = el('button', { type: 'button', class: 'fam-more' }, 'See the evidence for ' + byId[s.person].name.split(/[ ,(]/)[0]);
+    var more = el('button', { type: 'button', class: 'fam-more' }, 'See the evidence for ' + shortName(byId[s.person]));
     more.addEventListener('click', function () { openPerson(s.person); });
     text.appendChild(more);
     art.appendChild(text);
