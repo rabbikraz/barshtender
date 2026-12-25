@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khazanovich family record</title>
+    <meta name="claude:search" content="A family history page for eight Jewish family lines from Vitebsk, Berdichev, Kiev and Pohrebyshche. Search for a relative by name, put anyone at the center of the family chart, open each person to see what a record, a headstone or family memory says about them, read five short stories, and see the towns on a map. Dark page with Hebrew headstone lettering. Also called a family tree or genealogy site.">
+    <meta name="description" content="What the stones, the lists and the family remember.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0913">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="family.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+</head>
+
+<body>
+    <div class="fam-wrap">
+        <header class="fam-top">
+            <a href="/" aria-label="Barshtender home"><img src="assets/logo-green-tight.png" alt="Barshtender"></a>
+            <nav aria-label="On this page">
+                <a href="#chart">Chart</a>
+                <a href="#stories">Stories</a>
+                <a href="#places">Places</a>
+                <a href="#today">Today</a>
+                <a href="#questions">Open questions</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="fam-hero" style="padding-top:clamp(28px,6vw,72px)">
+                <ul class="fam-stones" aria-label="Three family names as they are carved on the headstones">
+                    <li><bdi lang="yi" dir="rtl">חזנאוויטש</bdi><span>Khazanovich, Boston</span></li>
+                    <li><bdi lang="yi" dir="rtl">דימערסקי</bdi><span>Dymersky, Queens</span></li>
+                    <li><bdi lang="yi" dir="rtl">ווייסביין</bdi><span>Vaysbeyn, Queens</span></li>
+                </ul>
+                <h1>A family, as far back as the stones, the lists and <em>memory</em> will take us.</h1>
+                <p class="fam-lede">Three of our names, spelled the way they are cut into the headstones. Behind them are eight family lines from Vitebsk, Berdichev, Kiev and a few smaller towns. This page keeps what we know apart from what we were told and what we only suspect.</p>
+                <ul class="fam-key">
+                    <li class="t-record"><b>Record</b><span>A document or a headstone says so. <span id="nRecord"></span></span></li>
+                    <li class="t-memory"><b>Family memory</b><span>Told by the family. No document yet. <span id="nMemory"></span></span></li>
+                    <li class="t-lead"><b>Lead</b><span>From an unsourced tree, or a match nobody has confirmed. <span id="nLead"></span></span></li>
+                </ul>
+                <p class="fam-updated">Work in progress. Last updated <span id="updated"></span>. Birth dates of living relatives are left out.</p>
+            </section>
+
+            <section id="chart">
+                <p class="fam-eyebrow">Ancestor chart</p>
+                <h2>Find yourself, and stand in the middle</h2>
+                <p class="fam-lede">Type your name. If we know your parents, the chart redraws around you. <span id="nAll"></span> relatives are listed so far.</p>
+                <form class="fam-find" id="findForm" role="search">
+                    <label for="findInput">Your name, or anyone's</label>
+                    <input id="findInput" type="search" autocomplete="off" spellcheck="false" placeholder="For example: Fruma, Kislin, Gutkin">
+                </form>
+                <ul class="fam-find-results" id="findResults" aria-live="polite"></ul>
+                <div class="fam-find-card t-lead" id="findCard" hidden></div>
+                <div class="fam-center-bar">
+                    <p><span class="fam-eyebrow" style="margin:0">At the center</span><b id="centerName"></b></p>
+                    <button type="button" id="centerReset" hidden>Back to Leibel</button>
+                </div>
+                <p class="fam-chart-note" id="centerHint" style="margin-top:8px"></p>
+                <div class="fam-chart-frame" tabindex="0" aria-label="Ancestor chart, scrolls sideways">
+                    <div class="fam-chart" id="chartRoot"></div>
+                </div>
+                <p class="fam-chart-note">A relative's online tree carries the Kislik line further, into rabbinic families and the 1300s. Nothing we have seen supports that part, so it is not drawn.</p>
+            </section>
+
+            <section id="stories">
+                <p class="fam-eyebrow">Five stories</p>
+                <h2>What the paperwork turned up</h2>
+                <div class="fam-stories" id="storiesRoot"></div>
+            </section>
+
+            <section id="places">
+                <p class="fam-eyebrow">Places</p>
+                <h2>Ten points east of the Bug, three in America</h2>
+                <p class="fam-lede">Towns are placed by latitude and longitude. Solid marks come from a record, hollow ones from memory or a lead. The arcs are the wartime moves east.</p>
+                <div class="fam-places">
+                    <div class="fam-map-frame"><svg id="mapRoot" viewBox="0 0 900 470" role="img" aria-label="Map of the family's towns from Belarus and Ukraine east to the Urals and Kirghizia"></svg></div>
+                    <ul class="fam-america" id="americaRoot"></ul>
+                </div>
+            </section>
+
+            <section id="today">
+                <p class="fam-eyebrow">The family today</p>
+                <h2>Who carries the names now</h2>
+                <p class="fam-lede">Leibel's own generation and the next one, as he gave them.</p>
+                <div class="fam-today" id="todayRoot"></div>
+            </section>
+
+            <section id="questions">
+                <p class="fam-eyebrow">Open questions</p>
+                <h2>If you know, tell Leibel</h2>
+                <ol class="fam-questions" id="questionsRoot"></ol>
+            </section>
+
+            <section id="sources">
+                <p class="fam-eyebrow">Sources</p>
+                <h2>Where each claim comes from</h2>
+                <ol class="fam-sources" id="sourcesRoot"></ol>
+            </section>
+        </main>
+
+        <footer class="fam-foot">
+            <p>Record text from Yad Vashem and Pamyat Naroda was read in Russian or in the sites' own translations, so spellings vary. Headstone dates are the family's. Hebrew dates were converted by calendar.</p>
+            <p>Corrections are welcome. Nothing here is final.</p>
+        </footer>
+    </div>
+
+    <div class="fam-scrim" id="scrim"></div>
+    <aside class="fam-sheet" id="sheet" aria-label="Person details" aria-hidden="true">
+        <button class="fam-sheet-close" id="sheetClose" type="button">Close</button>
+        <div id="sheetBody"></div>
+    </aside>
+
+    <script src="family-data.js"></script>
+    <script src="family-people.js"></script>
+    <script src="family.js"></script>
+</body>
+
+</html>

@@ -41,6 +41,7 @@ npx wrangler d1 execute barshtender-db --local --file=schema.sql
 - **Wishlist** (`wishlist.html`) — pick drinks (saved in localStorage), share via WhatsApp
 - **Pesach** (`pesach.html`) — seasonal kosher-for-Pesach page
 - **Elk** (`elk.html`, `elk.js`, `elk.css`, `assets/elk/`) — hidden scroll gag at `/elk`; not linked from the nav and set to `noindex`
+- **Family** (`khazanovichfamily.html`, `family.js`, `family.css`, `family-data.js`, `family-people.js`, `assets/family/`) — family history page at `/khazanovichfamily`; not linked from the nav and set to `noindex`. Curated people, stories and sources live in `family-data.js`; the searchable list of all relatives is `family-people.js`
 - **Admin** (`admin.html`) — internal dashboard for quote submissions
 
 ## Shared frontend
