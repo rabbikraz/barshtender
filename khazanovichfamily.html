@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="family-tree.css?v=1">
+    <link rel="stylesheet" href="family-tree.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 </head>
 
@@ -33,9 +33,11 @@
         <div class="edge edge-bottom" aria-hidden="true"></div>
 
         <!-- floating controls -->
-        <button class="pill title-pill" id="titleBtn" type="button" title="Back to Leibel's tree"><span>Family Tree</span></button>
+        <button class="pill title-pill" id="titleBtn" type="button" aria-haspopup="true"><span>Family Tree</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500l3-3"/></svg></button>
+        <div class="pill seg" id="seg" hidden></div>
         <div class="corner corner-tr">
             <button class="pill" id="searchBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><span class="lbl">Search</span><kbd>⌘ K</kbd></button>
+            <button class="pill round" id="plusBtn" type="button" aria-label="More" aria-haspopup="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
         </div>
         <nav class="pill nav" id="nav" aria-label="Views">
             <button type="button" data-view="tree" class="is-on">Tree</button>
@@ -46,7 +48,7 @@
         </nav>
         <div class="corner corner-br" id="treeCtl">
             <button class="pill" id="depthBtn" type="button" aria-haspopup="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 6.5 10 10l7-3.5L10 3Z"/><path d="M3 10l7 3.5 7-3.5M3 13.5 10 17l7-3.5"/></svg><span id="depthLbl"></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
-            <span class="pill static only-wide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14A7.5 7.5 0 0 1 17.500 14M6 14a4 4 0 0 1 8 0M10 6.500V10M4.700 8.700l2.500 2.500M15.300 8.700l-2.500 2.500"/></svg>Fan chart</span>
+            <button class="pill only-wide" id="chartBtn" type="button" aria-haspopup="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14A7.5 7.5 0 0 1 17.500 14M6 14a4 4 0 0 1 8 0M10 6.500V10M4.700 8.700l2.500 2.500M15.300 8.700l-2.500 2.500"/></svg>Fan chart<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500l3-3"/></svg></button>
             <span class="pill zoom"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomLbl">15%</output><button type="button" id="zoomIn" aria-label="Zoom in">+</button></span>
             <button class="pill round" id="fitBtn" type="button" aria-label="Fit the chart to the screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
         </div>
@@ -54,10 +56,15 @@
             <span class="pill zoom"><button type="button" id="mapOut" aria-label="Zoom out">−</button><output id="mapLbl">100%</output><button type="button" id="mapIn" aria-label="Zoom in">+</button></span>
             <button class="pill round" id="mapFit" type="button" aria-label="Show the whole map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
         </div>
+        <div class="corner corner-br" id="pageCtl" hidden>
+            <span class="pill zoom"><button type="button" id="pageOut" aria-label="Smaller">−</button><output id="pageLbl">100%</output><button type="button" id="pageIn" aria-label="Larger">+</button></span>
+            <button class="pill round" id="pageFit" type="button" aria-label="Back to normal size"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+        </div>
         <div class="corner corner-br" id="bookCtl" hidden>
-            <button class="pill" id="printBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500M3.500 13v3h13v-3"/></svg>Print or save as PDF</button>
+            <button class="pill" id="printBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500M3.500 13v3h13v-3"/></svg>Download<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500l3-3"/></svg></button>
         </div>
         <div class="menu" id="depthMenu" hidden></div>
+        <div class="menu pop" id="popMenu" hidden></div>
 
         <!-- person panel -->
         <aside class="panel" id="panel" aria-label="Person" hidden>
@@ -75,19 +82,28 @@
 
         <!-- document reader -->
         <div class="reader" id="reader" hidden>
+            <div class="reader-main">
+                <div class="reader-stage" id="readerStage"><div class="reader-wrap" id="readerWrap"><img id="readerImg" alt="" draggable="false"><div class="reader-hl" id="readerHl" hidden></div></div></div>
+                <button class="reader-btn reader-prev" id="readerPrev" type="button" aria-label="Previous"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg></button>
+                <button class="reader-btn reader-next" id="readerNext" type="button" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500 13 10l-5.500 5.500"/></svg></button>
+                <div class="reader-cap"><i id="readerTitle"></i><small id="readerProv"></small></div>
+                <span class="reader-zoom"><button type="button" id="readerOut" aria-label="Zoom out">−</button><output id="readerZoom">100%</output><button type="button" id="readerIn" aria-label="Zoom in">+</button></span>
+            </div>
+            <aside class="reader-info" id="readerInfo" aria-label="About this image"></aside>
             <span class="reader-count" id="readerCount"></span>
-            <button class="reader-btn reader-x" id="readerClose" type="button" aria-label="Close">×</button>
-            <button class="reader-btn reader-prev" id="readerPrev" type="button" aria-label="Previous">‹</button>
-            <button class="reader-btn reader-next" id="readerNext" type="button" aria-label="Next">›</button>
-            <figure><img id="readerImg" alt=""><figcaption><i id="readerTitle"></i><small id="readerProv"></small></figcaption></figure>
+            <div class="reader-top">
+                <a class="reader-btn" id="readerOpen" target="_blank" rel="noopener" aria-label="Open the image by itself"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.500 13.500l7-7M8 6.500h5.500V12"/></svg></a>
+                <button class="reader-btn" id="readerInfoBtn" type="button" aria-label="About this image"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v4.500M10 6.400v.2"/></svg></button>
+                <button class="reader-btn" id="readerClose" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+            </div>
         </div>
     </div>
 
-    <script src="family-data.js?v=4"></script>
+    <script src="family-data.js?v=5"></script>
     <script src="family-ancestors.js?v=1"></script>
     <script src="family-people.js?v=4"></script>
     <script src="family-world.js?v=1"></script>
-    <script src="family-tree.js?v=1"></script>
+    <script src="family-tree.js?v=2"></script>
 </body>
 
 </html>
