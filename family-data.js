@@ -36,7 +36,7 @@ window.FAMILY = {
   },
 
   people: [
-    { id: 'leibel', name: 'Arie Leib (Leibel) Khazanovich', role: 'The one asking', living: true, father: 'father', mother: 'mother', line: 'Khazanovich', summary: 'He shares his name with his great-grandfather Leib Benyukhis, whose son\'s headstone spells it Leibel. He started asking the questions on this page.' },
+    { id: 'leibel', short: 'Leibel', name: 'Arie Leib (Leibel) Khazanovich', role: 'The one asking', living: true, father: 'father', mother: 'mother', line: 'Khazanovich', summary: 'He shares his name with his great-grandfather Leib Benyukhis, whose son\'s headstone spells it Leibel. He started asking the questions on this page.' },
     { id: 'father', name: 'Mikhail (Mendel Zev Volf) Khazanovich', role: 'Father', living: true, father: 'yaakov', mother: 'roza', line: 'Khazanovich', summary: 'Leibel\'s father, son of Yaakov and Roza. Zev Volf is the same name as his grandfather Velvel (Wolf) Kislik\'s.' },
     { id: 'mother', name: 'Chava (Eva) Benyukhis', role: 'Mother', living: true, father: 'david', mother: 'zhanna', line: 'Benyukhis', summary: 'Leibel\'s mother, daughter of David and Zhanna. In 1989 she filed the Page of Testimony for her grandfather Borukh, and much of what is known about her side comes from her.' },
 

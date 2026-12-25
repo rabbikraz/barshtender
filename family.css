@@ -93,6 +93,33 @@ section { padding: clamp(56px, 9vw, 110px) 0 0; }
 .fam-center-bar button, .fam-center-btn { font: inherit; font-size: 14px; font-weight: 700; color: var(--bg); background: var(--memory); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
 .fam-center-btn { margin-top: 22px; }
 
+/* family view */
+.fam-unit { margin-top: 18px; display: grid; gap: 20px; scroll-margin-top: 12px; }
+.fam-row-title { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.fam-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.fam-cards.is-compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fam-card, .fam-me { text-align: left; font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 6px; padding: 10px 12px 11px; display: grid; gap: 3px; align-content: start; min-width: 0; }
+.fam-card { cursor: pointer; transition: background 0.15s; }
+.fam-card:hover { background: #262148; }
+.fam-card.is-living, .fam-me.is-living { border-left-color: var(--text); }
+.fam-card b, .fam-me b { font-family: var(--font-display); font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.fam-card b { font-size: 16.5px; }
+.fam-card small, .fam-me small { color: var(--muted); font-size: 12.5px; }
+.fam-card-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--memory); }
+.fam-couple { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: stretch; }
+.fam-me { background: #262148; box-shadow: 0 0 0 2px var(--memory); padding: 14px 16px 16px; }
+.fam-me b { font-size: clamp(21px, 5vw, 28px); }
+.fam-me .heb { font-family: var(--font-display); color: var(--record); font-size: 18px; }
+.fam-me-btn { justify-self: start; margin-top: 8px; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--bg); background: var(--memory); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.fam-couple .fam-card b { font-size: clamp(18px, 4.4vw, 22px); }
+.fam-sub { font-size: 24px; margin-top: 44px; }
+.fam-center-bar { display: none; }
+@media (max-width: 520px) {
+  .fam-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .fam-cards, .fam-cards.is-compact, .fam-couple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fam-sheet { width: 100%; }
+}
+
 /* person sheet */
 .fam-sheet { position: fixed; z-index: 20; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: #100e1f; border-left: 1px solid var(--line); box-shadow: -30px 0 80px rgba(0,0,0,0.55); padding: 26px clamp(18px, 3vw, 30px) 40px; overflow-y: auto; transform: translateX(105%); transition: transform 0.28s ease; visibility: hidden; }
 .fam-sheet.is-open { transform: none; visibility: visible; }

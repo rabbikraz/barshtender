@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="family.css">
+    <link rel="stylesheet" href="family.css?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 </head>
 
@@ -49,7 +49,7 @@
             <section id="chart">
                 <p class="fam-eyebrow">Ancestor chart</p>
                 <h2>Find yourself, and stand in the middle</h2>
-                <p class="fam-lede">Type your name. If we know your parents, the chart redraws around you. <span id="nAll"></span> relatives are listed so far.</p>
+                <p class="fam-lede">Type your name. The family is redrawn around you: parents above, husband or wife beside you, children below. <span id="nAll"></span> relatives are listed so far.</p>
                 <form class="fam-find" id="findForm" role="search">
                     <label for="findInput">Your name, or anyone's</label>
                     <input id="findInput" type="search" autocomplete="off" spellcheck="false" placeholder="For example: Fruma, Kislin, Gutkin">
@@ -60,6 +60,9 @@
                     <p><span class="fam-eyebrow" style="margin:0">At the center</span><b id="centerName"></b></p>
                     <button type="button" id="centerReset" hidden>Back to Leibel</button>
                 </div>
+                <div class="fam-unit" id="unitRoot"></div>
+                <p class="fam-chart-note">Tap any name to move to that person.</p>
+                <h3 class="fam-sub">The whole line</h3>
                 <p class="fam-chart-note" id="centerHint" style="margin-top:8px"></p>
                 <div class="fam-chart-frame" tabindex="0" aria-label="Ancestor chart, scrolls sideways">
                     <div class="fam-chart" id="chartRoot"></div>
@@ -115,9 +118,9 @@
         <div id="sheetBody"></div>
     </aside>
 
-    <script src="family-data.js"></script>
-    <script src="family-people.js"></script>
-    <script src="family.js"></script>
+    <script src="family-data.js?v=3"></script>
+    <script src="family-people.js?v=3"></script>
+    <script src="family.js?v=3"></script>
 </body>
 
 </html>
