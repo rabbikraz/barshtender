@@ -3,124 +3,91 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khazanovich family record</title>
-    <meta name="claude:search" content="A family history page for eight Jewish family lines from Vitebsk, Berdichev, Kiev and Pohrebyshche. Search for a relative by name, put anyone at the center of the family chart, open each person to see what a record, a headstone or family memory says about them, read five short stories, and see the towns on a map. Dark page with Hebrew headstone lettering. Also called a family tree or genealogy site.">
-    <meta name="description" content="What the stones, the lists and the family remember.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Khazanovich family tree</title>
+    <meta name="claude:search" content="An interactive family tree drawn as an ancestor fan chart on warm paper. Zoom and pan the fan, tap any wedge to read that person's story and sources, search for a relative, and switch to artifacts, a timeline, a map of places and an illustrated family history. Also called a genealogy fan chart or pedigree fan.">
+    <meta name="description" content="The Khazanovich family tree.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0a0913">
+    <meta name="theme-color" content="#F8F8F2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="family.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="family-tree.css?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 </head>
 
 <body>
-    <div class="fam-wrap">
-        <header class="fam-top">
-            <a href="/" aria-label="Barshtender home"><img src="assets/logo-green-tight.png" alt="Barshtender"></a>
-            <nav aria-label="On this page">
-                <a href="#chart">Chart</a>
-                <a href="#stories">Stories</a>
-                <a href="#places">Places</a>
-                <a href="#today">Today</a>
-                <a href="#questions">Open questions</a>
-            </nav>
-        </header>
+    <div class="stage" id="stage">
+        <!-- views -->
+        <section class="view view-tree is-on" id="view-tree" aria-label="Ancestor fan chart">
+            <canvas id="fan" aria-hidden="true"></canvas>
+            <div class="tip" id="tip" hidden></div>
+            <p class="sr" id="fanHelp">Fan chart of ancestors. Use Search to reach any person by name.</p>
+        </section>
+        <section class="view view-art" id="view-art" aria-label="Artifacts"><div class="gallery" id="gallery"></div></section>
+        <section class="view view-time" id="view-time" aria-label="Timeline"><div class="feed" id="feed"></div></section>
+        <section class="view view-places" id="view-places" aria-label="Places"><canvas id="map"></canvas><div class="tip" id="mapTip" hidden></div><p class="attrib">Natural Earth</p></section>
+        <section class="view view-book" id="view-book" aria-label="Family history"><div class="ticks" id="ticks"></div><article class="book" id="book"></article></section>
 
-        <main>
-            <section class="fam-hero" style="padding-top:clamp(28px,6vw,72px)">
-                <ul class="fam-stones" aria-label="Three family names as they are carved on the headstones">
-                    <li><bdi lang="yi" dir="rtl">חזנאוויטש</bdi><span>Khazanovich, Boston</span></li>
-                    <li><bdi lang="yi" dir="rtl">דימערסקי</bdi><span>Dymersky, Queens</span></li>
-                    <li><bdi lang="yi" dir="rtl">ווייסביין</bdi><span>Vaysbeyn, Queens</span></li>
-                </ul>
-                <h1>A family, as far back as the stones, the lists and <em>memory</em> will take us.</h1>
-                <p class="fam-lede">Three of our names, spelled the way they are cut into the headstones. Behind them are eight family lines from Vitebsk, Berdichev, Kiev and a few smaller towns. This page keeps what we know apart from what we were told and what we only suspect.</p>
-                <ul class="fam-key">
-                    <li class="t-record"><b>Record</b><span>A document or a headstone says so. <span id="nRecord"></span></span></li>
-                    <li class="t-memory"><b>Family memory</b><span>Told by the family. No document yet. <span id="nMemory"></span></span></li>
-                    <li class="t-lead"><b>Lead</b><span>From an unsourced tree, or a match nobody has confirmed. <span id="nLead"></span></span></li>
-                </ul>
-                <p class="fam-updated">Work in progress. Last updated <span id="updated"></span>. Birth dates of living relatives are left out.</p>
-            </section>
+        <div class="edge edge-top" aria-hidden="true"></div>
+        <div class="edge edge-bottom" aria-hidden="true"></div>
 
-            <section id="chart">
-                <p class="fam-eyebrow">Ancestor chart</p>
-                <h2>Find yourself, and stand in the middle</h2>
-                <p class="fam-lede">Type your name. The family is redrawn around you: parents above, husband or wife beside you, children below. <span id="nAll"></span> relatives are listed so far.</p>
-                <form class="fam-find" id="findForm" role="search">
-                    <label for="findInput">Your name, or anyone's</label>
-                    <input id="findInput" type="search" autocomplete="off" spellcheck="false" placeholder="For example: Fruma, Kislin, Gutkin">
-                </form>
-                <ul class="fam-find-results" id="findResults" aria-live="polite"></ul>
-                <div class="fam-find-card t-lead" id="findCard" hidden></div>
-                <div class="fam-center-bar">
-                    <p><span class="fam-eyebrow" style="margin:0">At the center</span><b id="centerName"></b></p>
-                    <button type="button" id="centerReset" hidden>Back to Leibel</button>
-                </div>
-                <div class="fam-unit" id="unitRoot"></div>
-                <p class="fam-chart-note">Tap any name to move to that person.</p>
-                <h3 class="fam-sub">The whole line</h3>
-                <p class="fam-chart-note" id="centerHint" style="margin-top:8px"></p>
-                <div class="fam-chart-frame" tabindex="0" aria-label="Ancestor chart, scrolls sideways">
-                    <div class="fam-chart" id="chartRoot"></div>
-                </div>
-                <p class="fam-chart-note">A relative's online tree carries the Kislik line further, into rabbinic families and the 1300s. Nothing we have seen supports that part, so it is not drawn.</p>
-            </section>
+        <!-- floating controls -->
+        <button class="pill title-pill" id="titleBtn" type="button" title="Back to Leibel's tree"><span>Family Tree</span></button>
+        <div class="corner corner-tr">
+            <button class="pill" id="searchBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><span class="lbl">Search</span><kbd>⌘ K</kbd></button>
+        </div>
+        <nav class="pill nav" id="nav" aria-label="Views">
+            <button type="button" data-view="tree" class="is-on">Tree</button>
+            <button type="button" data-view="art">Artifacts</button>
+            <button type="button" data-view="time">Timeline</button>
+            <button type="button" data-view="places">Places</button>
+            <button type="button" data-view="book">Summary</button>
+        </nav>
+        <div class="corner corner-br" id="treeCtl">
+            <button class="pill" id="depthBtn" type="button" aria-haspopup="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 6.5 10 10l7-3.5L10 3Z"/><path d="M3 10l7 3.5 7-3.5M3 13.5 10 17l7-3.5"/></svg><span id="depthLbl"></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+            <span class="pill static only-wide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14A7.5 7.5 0 0 1 17.500 14M6 14a4 4 0 0 1 8 0M10 6.500V10M4.700 8.700l2.500 2.500M15.300 8.700l-2.500 2.500"/></svg>Fan chart</span>
+            <span class="pill zoom"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomLbl">15%</output><button type="button" id="zoomIn" aria-label="Zoom in">+</button></span>
+            <button class="pill round" id="fitBtn" type="button" aria-label="Fit the chart to the screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+        </div>
+        <div class="corner corner-br" id="mapCtl" hidden>
+            <span class="pill zoom"><button type="button" id="mapOut" aria-label="Zoom out">−</button><output id="mapLbl">100%</output><button type="button" id="mapIn" aria-label="Zoom in">+</button></span>
+            <button class="pill round" id="mapFit" type="button" aria-label="Show the whole map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+        </div>
+        <div class="corner corner-br" id="bookCtl" hidden>
+            <button class="pill" id="printBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500M3.500 13v3h13v-3"/></svg>Print or save as PDF</button>
+        </div>
+        <div class="menu" id="depthMenu" hidden></div>
 
-            <section id="stories">
-                <p class="fam-eyebrow">Five stories</p>
-                <h2>What the paperwork turned up</h2>
-                <div class="fam-stories" id="storiesRoot"></div>
-            </section>
+        <!-- person panel -->
+        <aside class="panel" id="panel" aria-label="Person" hidden>
+            <div class="panel-scroll" id="panelScroll"></div>
+        </aside>
 
-            <section id="places">
-                <p class="fam-eyebrow">Places</p>
-                <h2>Ten points east of the Bug, three in America</h2>
-                <p class="fam-lede">Towns are placed by latitude and longitude. Solid marks come from a record, hollow ones from memory or a lead. The arcs are the wartime moves east.</p>
-                <div class="fam-places">
-                    <div class="fam-map-frame"><svg id="mapRoot" viewBox="0 0 900 470" role="img" aria-label="Map of the family's towns from Belarus and Ukraine east to the Urals and Kirghizia"></svg></div>
-                    <ul class="fam-america" id="americaRoot"></ul>
-                </div>
-            </section>
+        <!-- search -->
+        <div class="search" id="search" hidden>
+            <div class="search-box">
+                <label class="sr" for="searchInput">Search for a relative</label>
+                <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Search a name">
+                <ul id="searchList"></ul>
+            </div>
+        </div>
 
-            <section id="today">
-                <p class="fam-eyebrow">The family today</p>
-                <h2>Who carries the names now</h2>
-                <p class="fam-lede">Leibel's own generation and the next one, as he gave them.</p>
-                <div class="fam-today" id="todayRoot"></div>
-            </section>
-
-            <section id="questions">
-                <p class="fam-eyebrow">Open questions</p>
-                <h2>If you know, tell Leibel</h2>
-                <ol class="fam-questions" id="questionsRoot"></ol>
-            </section>
-
-            <section id="sources">
-                <p class="fam-eyebrow">Sources</p>
-                <h2>Where each claim comes from</h2>
-                <ol class="fam-sources" id="sourcesRoot"></ol>
-            </section>
-        </main>
-
-        <footer class="fam-foot">
-            <p>Record text from Yad Vashem and Pamyat Naroda was read in Russian or in the sites' own translations, so spellings vary. Headstone dates are the family's. Hebrew dates were converted by calendar.</p>
-            <p>Corrections are welcome. Nothing here is final.</p>
-        </footer>
+        <!-- document reader -->
+        <div class="reader" id="reader" hidden>
+            <span class="reader-count" id="readerCount"></span>
+            <button class="reader-btn reader-x" id="readerClose" type="button" aria-label="Close">×</button>
+            <button class="reader-btn reader-prev" id="readerPrev" type="button" aria-label="Previous">‹</button>
+            <button class="reader-btn reader-next" id="readerNext" type="button" aria-label="Next">›</button>
+            <figure><img id="readerImg" alt=""><figcaption><i id="readerTitle"></i><small id="readerProv"></small></figcaption></figure>
+        </div>
     </div>
 
-    <div class="fam-scrim" id="scrim"></div>
-    <aside class="fam-sheet" id="sheet" aria-label="Person details" aria-hidden="true">
-        <button class="fam-sheet-close" id="sheetClose" type="button">Close</button>
-        <div id="sheetBody"></div>
-    </aside>
-
-    <script src="family-data.js?v=3"></script>
-    <script src="family-people.js?v=3"></script>
-    <script src="family.js?v=3"></script>
+    <script src="family-data.js?v=4"></script>
+    <script src="family-ancestors.js?v=1"></script>
+    <script src="family-people.js?v=4"></script>
+    <script src="family-world.js?v=1"></script>
+    <script src="family-tree.js?v=1"></script>
 </body>
 
 </html>

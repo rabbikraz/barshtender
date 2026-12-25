@@ -268,30 +268,30 @@ window.FAMILY = {
   },
 
   stories: [
-    { id: 'brothers', kicker: 'Khazanovich', title: 'Three brothers on one stone', person: 'yaakov',
+    { id: 'brothers', year: 1943, when: '1943–1944', people: ['aharonmeirK','ezraK','tzadokK','yaakov','shimon','fruma'], kicker: 'Khazanovich', title: 'Three brothers on one stone', person: 'yaakov',
       body: [
         'Yaakov Khazanovich\'s headstone in Boston does something unusual. Under his own name it adds a line for three others: his brothers Aharon Meir, Ezra and Tzadok, with the letters that mark people who were killed.',
         'Soviet army files hold three brothers named Khazanovich, sons of Semyon, all born at Ptich station in Belarus: Aron in 1922, Izrail in 1923, Tsodik in 1925. All three went missing between 1943 and 1944. Aron\'s report names his mother as Fruma. Yaakov\'s mother was Fruma.',
         'Is that the family? Shimon and Semyon are the same name, and so are Aron and Aharon, Tsodik and Tzadok. Izrail for Ezra is a stretch. Until a document names Yaakov alongside them, it stays a proposal.'
       ], tier: 'lead', src: ['stoneYaakov', 'aron', 'izrail', 'tsodik'] },
-    { id: 'tuba', kicker: 'Dymersky', title: 'The bookkeeper who was head of the family', person: 'tuba', photo: 'tuba',
+    { id: 'tuba', year: 1942, when: '1942', people: ['tuba','sheftel','david','leib'], kicker: 'Dymersky', title: 'The bookkeeper who was head of the family', person: 'tuba', photo: 'tuba',
       body: [
         'In 1942 a clerk in Magnitogorsk, in the Urals, wrote down the evacuees from Kiev. Entry 9997 is Tatiyana Abramovna Demerskaya, born 1914, bookkeeper, head of family, with two small sons. Her husband Leonid is named only as the boys\' father. He was somewhere else.',
         'Fifty-five years later, in Brooklyn, she filled in a Social Security form and wrote her parents\' names: Avrum Dymersky and Chava Meyerovna. That one line is the best evidence there is for either of them.',
         'She is buried in Queens as Tuba Dymerskaya, next to her son Sheftel, who died four years before her. Her stone says "Near my beloved son".'
       ], tier: 'record', src: ['evac', 'ssTuba', 'stoneTuba'] },
-    { id: 'borukh', kicker: 'Vaisbein', title: 'Lost at the Berezina', person: 'borukh',
+    { id: 'borukh', year: 1941, when: '1941', people: ['borukh','reitza','zhanna','mother'], kicker: 'Vaisbein', title: 'Lost at the Berezina', person: 'borukh',
       body: [
         'Borukh Vaisbein was forty when the war began, a Berdichev man with a wife and a young family. He was mobilised as a quartermaster officer in 1941 and by September the army had him down as missing.',
         'In 1989 his granddaughter Chava filled in a Page of Testimony in Kiev. Under the circumstances of death she wrote: the Berezina river, 1941, Soviet Army. The online index misplaced that to Bessarabia. The handwriting is clear.',
         'The army order has one more line: his wife, Raitsya Ishiyevna. Without it nobody would know her father\'s name.'
       ], tier: 'record', src: ['pot', 'orderBorukh', 'stoneZhanna'] },
-    { id: 'rochel', kicker: 'Benyukhis', title: 'Rochel of Pohrebyshche', person: 'rochel', photo: 'rochel',
+    { id: 'rochel', year: 1941.5, when: '1941', people: ['rochel','dovid','leib'], kicker: 'Benyukhis', title: 'Rochel of Pohrebyshche', person: 'rochel', photo: 'rochel',
       body: [
         'What the family knows of Dovid and Rochel Benyukhis fits in a sentence: they lived in Pohrebyshche, and they were murdered in the war. There is one photograph of her.',
         'Their names are in no list we have found. Every spelling of the surname has been tried against Yad Vashem\'s database, and every David and Rachel recorded for the town has been read. Nobody filed a page for them. That is a gap this family could still fill.'
       ], tier: 'memory', src: ['family', 'yahad'] },
-    { id: 'leib', kicker: 'Benyukhis', title: 'One letter away from a medal', person: 'leib',
+    { id: 'leib', year: 1945, when: '1945', people: ['leib','tuba','david'], kicker: 'Benyukhis', title: 'One letter away from a medal', person: 'leib',
       body: [
         'Why was Leib not with his wife and sons in Magnitogorsk? An award sheet from April 1945 answers it. Guards Junior Sergeant Leonid Davydievich Benyukhin, born 1908, Jewish, drafted in Kiev in 1941, company clerk in a mechanized brigade, is commended for holding the line in March 1945 and for fighting his way out of an ambush while carrying staff papers. He received the medal "For Courage".',
         'Leonid, son of David, from Kiev, at the front since 1941. The clerk ended the surname in n where ours ends in s. Asked whether his father was born around 1908 and decorated, the family answered in one word: yes.'
@@ -299,16 +299,16 @@ window.FAMILY = {
   ],
 
   places: [
-    { id: 'vitebsk', name: 'Vitebsk', lat: 55.19, lon: 30.2, who: 'Kislik, Gutkin', tier: 'record', dx: 10, dy: -8 },
-    { id: 'leningrad', name: 'Leningrad', lat: 59.94, lon: 30.31, who: 'Kislik, Zayer, Khazanovich', tier: 'lead', dx: 10, dy: 4 },
-    { id: 'rositsa', name: 'Rositsa', lat: 55.92, lon: 27.77, who: 'Zayer, a lead', tier: 'lead', dx: -10, dy: -8, anchor: 'end' },
-    { id: 'ptich', name: 'Ptich', lat: 52.13, lon: 28.82, who: 'Khazanovich, proposed', tier: 'lead', dx: -10, dy: 4, anchor: 'end' },
-    { id: 'berezina', name: 'Berezina river', lat: 53.15, lon: 29.23, who: 'Borukh, 1941', tier: 'record', dx: 10, dy: 4 },
-    { id: 'kiev', name: 'Kiev', lat: 50.45, lon: 30.52, who: 'Benyukhis, Dymersky, Vaisbein', tier: 'record', dx: 10, dy: 4 },
-    { id: 'berdichev', name: 'Berdichev', lat: 49.9, lon: 28.6, who: 'Vaisbein, Levinshtein', tier: 'record', dx: -10, dy: 4, anchor: 'end' },
-    { id: 'pohreb', name: 'Pohrebyshche', lat: 49.48, lon: 29.27, who: 'Benyukhis', tier: 'memory', dx: 8, dy: 16 },
-    { id: 'magnitogorsk', name: 'Magnitogorsk', lat: 53.41, lon: 59.05, who: 'Tuba and her sons, 1942', tier: 'record', dx: 0, dy: -12, anchor: 'middle' },
-    { id: 'kirov', name: 'Kirov district, Kirghizia', lat: 42.62, lon: 71.58, who: 'Fruma, 1943, proposed', tier: 'lead', dx: -12, dy: -16, anchor: 'end' }
+    { id: 'vitebsk', people: ['velvel','chaimyusef','rishieG','simon','margola','alexander','ryna'], name: 'Vitebsk', lat: 55.19, lon: 30.2, who: 'Kislik, Gutkin', tier: 'record', dx: 10, dy: -8 },
+    { id: 'leningrad', people: ['roza','velvel','mira'], name: 'Leningrad', lat: 59.94, lon: 30.31, who: 'Kislik, Zayer, Khazanovich', tier: 'lead', dx: 10, dy: 4 },
+    { id: 'rositsa', people: ['matus','rishieZ','mira'], name: 'Rositsa', lat: 55.92, lon: 27.77, who: 'Zayer, a lead', tier: 'lead', dx: -10, dy: -8, anchor: 'end' },
+    { id: 'ptich', people: ['shimon','fruma','aharonmeirK','ezraK','tzadokK'], name: 'Ptich', lat: 52.13, lon: 28.82, who: 'Khazanovich, proposed', tier: 'lead', dx: -10, dy: 4, anchor: 'end' },
+    { id: 'berezina', people: ['borukh'], name: 'Berezina river', lat: 53.15, lon: 29.23, who: 'Borukh, 1941', tier: 'record', dx: 10, dy: 4 },
+    { id: 'kiev', people: ['leib','tuba','sheftel','reitza','avrum','chava'], name: 'Kiev', lat: 50.45, lon: 30.52, who: 'Benyukhis, Dymersky, Vaisbein', tier: 'record', dx: 10, dy: 4 },
+    { id: 'berdichev', people: ['borukh','reitza','zhanna','genakh','ishiye'], name: 'Berdichev', lat: 49.9, lon: 28.6, who: 'Vaisbein, Levinshtein', tier: 'record', dx: -10, dy: 4, anchor: 'end' },
+    { id: 'pohreb', people: ['dovid','rochel'], name: 'Pohrebyshche', lat: 49.48, lon: 29.27, who: 'Benyukhis', tier: 'memory', dx: 8, dy: 16 },
+    { id: 'magnitogorsk', people: ['tuba','sheftel'], name: 'Magnitogorsk', lat: 53.41, lon: 59.05, who: 'Tuba and her sons, 1942', tier: 'record', dx: 0, dy: -12, anchor: 'middle' },
+    { id: 'kirov', people: ['fruma'], name: 'Kirov district, Kirghizia', lat: 42.62, lon: 71.58, who: 'Fruma, 1943, proposed', tier: 'lead', dx: -12, dy: -16, anchor: 'end' }
   ],
   journeys: [
     { from: 'kiev', to: 'magnitogorsk', tier: 'record', label: 'Evacuation, 1941 to 1942' },
@@ -316,10 +316,11 @@ window.FAMILY = {
     { from: 'vitebsk', to: 'leningrad', tier: 'lead', label: 'To Leningrad by 1930' }
   ],
   america: [
-    { name: 'West Roxbury, Boston', who: 'Yaakov and Roza are buried here', tier: 'record' },
-    { name: 'Brooklyn', who: 'Tuba lived here', tier: 'record' },
-    { name: 'Queens', who: 'Tuba, Sheftel and Zhanna are buried here', tier: 'record' }
+    { id: 'boston', people: ['yaakov','roza'], name: 'West Roxbury, Boston', lat: 42.28, lon: -71.16, who: 'Yaakov and Roza are buried here', tier: 'record' },
+    { id: 'brooklyn', people: ['tuba'], name: 'Brooklyn', lat: 40.63, lon: -73.95, who: 'Tuba lived here', tier: 'record' },
+    { id: 'queens', people: ['tuba','sheftel','zhanna'], name: 'Queens', lat: 40.70, lon: -73.80, who: 'Tuba, Sheftel and Zhanna are buried here', tier: 'record' }
   ],
+  bookTitle: 'The Khazanovich Family',
 
   questions: [
     'Does any paper name Yaakov together with Aron, Izrail and Tsodik Khazanovich of Ptich?',
