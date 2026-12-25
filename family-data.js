@@ -261,6 +261,22 @@ window.FAMILY = {
     ] }
   ],
 
+  artifacts: [
+    { id: 'tuba-sisters', photo: 'tuba', kind: 'Photograph', date: 'Before the war', title: 'Tuba and Chana Niura',
+      desc: 'A studio portrait of two sisters in pearls, heads together. The family says Tuba is on the right and her younger sister Chana Niura is beside her. The print is cracked and has lost its corners.',
+      prov: 'Family album · photographed from the original print', people: ['tuba', 'chananiura'],
+      targets: [{ label: 'Tuba, on the right', x: 0.56, y: 0.29, w: 0.36, h: 0.34 }, { label: 'Chana Niura', x: 0.38, y: 0.07, w: 0.36, h: 0.32 }, { label: 'The pearls', x: 0.38, y: 0.38, w: 0.50, h: 0.42 }] },
+    { id: 'rochel-portrait', photo: 'rochel', kind: 'Photograph', date: 'Before 1941', title: 'Rochel of Pohrebyshche',
+      desc: 'The one photograph of Rochel Benyukhis that the family has. She wears a headscarf. Nothing is written on the print that we know of.',
+      prov: 'Family album · photographed from the original print', people: ['rochel'], targets: [] },
+    { id: 'montefiore-stones', photo: 'stones', kind: 'Headstones', date: '1997 and 2001', title: 'Mother and son at Montefiore',
+      desc: 'Two granite stones side by side at Montefiore Cemetery in Queens. Sheftal Benyukhis died in 1997. His mother Tuba was buried next to him in 2001 under her maiden name, and her stone says why.',
+      prov: 'Montefiore Cemetery, Queens, New York · family photograph', people: ['sheftel', 'tuba'],
+      targets: [{ label: "Sheftel's Hebrew name", x: 0.07, y: 0.44, w: 0.27, h: 0.12 }, { label: 'Sheftal Benyukhis, 1937 to 1997', x: 0.06, y: 0.54, w: 0.30, h: 0.18 },
+        { label: "Tuba's Hebrew inscription", x: 0.50, y: 0.29, w: 0.37, h: 0.25 }, { label: 'Tuba Dymerskaya, 1914 to 2001', x: 0.56, y: 0.53, w: 0.36, h: 0.22 }, { label: 'Near my beloved son', x: 0.62, y: 0.73, w: 0.32, h: 0.14 }],
+      textNote: 'Read from the photograph. The English lines are clear. Only the Hebrew name on Tuba\'s stone is given here, as the family has read it; the rest of the Hebrew has not been transcribed yet.',
+      text: ['Left stone: Sheftal Benyukhis. Aug. 24, 1937. Oct. 24, 1997. A Russian verse follows below the dates.', 'Right stone: Mama. Tuba Dymerskaya. Jun. 15, 1914. Jan. 18, 2001.', 'Hebrew name on the right stone: טובא בת אברהם שעפטיל וחוה', 'At the foot of the right stone: Near my beloved son.'] }
+  ],
   photos: {
     tuba: { src: 'assets/family/tuba-and-chana-niura.jpg', alt: 'Old studio photograph of two young women in pearls, heads together', caption: 'Tuba, on the right, with her younger sister Chana Niura. From the family album.' },
     rochel: { src: 'assets/family/rochel.jpg', alt: 'Worn album portrait of an older woman in a headscarf', caption: 'Rochel Benyukhis of Pohrebyshche. From the family album.' },
