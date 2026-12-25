@@ -40,6 +40,63 @@ window.FAMILY = {
     { id: 'father', name: 'Mikhail (Mendel Zev Volf) Khazanovich', role: 'Father', living: true, father: 'yaakov', mother: 'roza', line: 'Khazanovich', summary: 'Leibel\'s father, son of Yaakov and Roza. Zev Volf is the same name as his grandfather Velvel (Wolf) Kislik\'s.' },
     { id: 'mother', name: 'Chava (Eva) Benyukhis', role: 'Mother', living: true, father: 'david', mother: 'zhanna', line: 'Benyukhis', summary: 'Leibel\'s mother, daughter of David and Zhanna. In 1989 she filed the Page of Testimony for her grandfather Borukh, and much of what is known about her side comes from her.' },
 
+    { id: 'devory', name: 'Devory Bass', role: "Leibel's wife", living: true, spouse: ['leibel'] },
+    { id: 'chanagenya', name: 'Chana Genya (Geni) Khazanovich', role: "Leibel's daughter", living: true, father: 'leibel', mother: 'devory' },
+    { id: 'shalomneri', name: 'Shalom Neri Khazanovich', role: "Leibel's son", living: true, father: 'leibel', mother: 'devory' },
+    { id: 'aharonmeir', name: 'Aharon Meir Khazanovich', role: "Leibel's brother", living: true, father: 'father', mother: 'mother' },
+    { id: 'leah', name: 'Leah Baumgarten', role: "Aharon Meir's wife", living: true, spouse: ['aharonmeir'] },
+    { id: 'rozajr', name: 'Roza Khazanovich', role: "Leibel's niece", living: true, father: 'aharonmeir', mother: 'leah' },
+    { id: 'boruch', name: 'Boruch Avrohum Khazanovich', role: "Leibel's brother", living: true, father: 'father', mother: 'mother' },
+    { id: 'dovber', name: 'Dov Ber Khazanovich', role: "Leibel's brother", living: true, father: 'father', mother: 'mother' },
+    { id: 'frumasis', name: 'Fruma Khazanovich', role: "Leibel's sister", living: true, father: 'father', mother: 'mother' },
+    { id: 'yehuda', name: 'Yehuda L. Aronson', role: "Fruma's husband", living: true, spouse: ['frumasis'] },
+    { id: 'nochum', name: 'Nochum Aronson', role: "Leibel's nephew", living: true, father: 'yehuda', mother: 'frumasis' },
+    { id: 'chanaA', name: 'Chana Aronson', role: "Leibel's niece", living: true, father: 'yehuda', mother: 'frumasis' },
+    { id: 'yakovA', name: 'Yakov Eliyahu Aronson', role: "Leibel's nephew", living: true, father: 'yehuda', mother: 'frumasis' },
+    { id: 'miriam', name: 'Miriam Tova Khazanovich', role: "Leibel's sister", living: true, father: 'father', mother: 'mother' },
+    { id: 'tzvi', name: 'Tzvi (Gregory) Dubinsky', role: "Miriam Tova's husband", living: true, spouse: ['miriam'] },
+    { id: 'rivka', name: 'Rivka Khazanovich', role: "Leibel's sister", living: true, father: 'father', mother: 'mother' },
+    { id: 'shraga', name: 'Shraga Telsner', role: 'Engaged to Rivka', living: true, spouse: ['rivka'] },
+    { id: 'shneuer', name: 'Shneuer Zalman Khazanovich', role: "Leibel's brother", living: true, father: 'father', mother: 'mother' },
+    { id: 'chayamushka', name: 'Chaya Mushka Brenenson', role: "Shneuer Zalman's wife", living: true, spouse: ['shneuer'] },
+    { id: 'yaakove', name: 'Yaakov Eliahu Khazanovich', role: "Leibel's nephew", living: true, father: 'shneuer', mother: 'chayamushka' },
+    { id: 'dimitry', name: 'Dimitry (Tzadok Meir) Khazanovich', role: "Leibel's uncle", living: true, father: 'yaakov', mother: 'roza' },
+    { id: 'masha', name: 'Masha V. Khazanovich', role: "Leibel's first cousin", living: true, father: 'dimitry' },
+    { id: 'christopher', name: 'Christopher Lord', role: "Masha's husband", living: true, spouse: ['masha'] },
+    { id: 'yasha', name: 'Yasha Lord', role: "Masha's son", living: true, father: 'christopher', mother: 'masha' },
+    { id: 'leon', name: 'Leon Lord', role: "Masha's son", living: true, father: 'christopher', mother: 'masha' },
+
+    { id: 'aharonmeirK', name: 'Aharon Meir Khazanovich', hebrew: 'אהרן מאיר', line: 'Khazanovich', tier: 'record', father: 'shimon', mother: 'fruma', role: "Yaakov's brother",
+      summary: 'Brother of Yaakov, remembered on his stone as killed.',
+      facts: [
+        { t: 'Named on Yaakov\'s headstone with his brothers Ezra and Tzadok, marked as killed.', tier: 'record', src: ['stoneYaakov'] },
+        { t: 'May be Lt. Aron Semyonovich Khazanovich, born 1922 at Ptich, missing in Crimea on 6 December 1943.', tier: 'lead', src: ['aron'] }
+      ] },
+    { id: 'ezraK', name: 'Ezra Khazanovich', hebrew: 'עזרא', line: 'Khazanovich', tier: 'record', father: 'shimon', mother: 'fruma', role: "Yaakov's brother",
+      summary: 'Brother of Yaakov, remembered on his stone as killed.',
+      facts: [
+        { t: 'Named on Yaakov\'s headstone, marked as killed.', tier: 'record', src: ['stoneYaakov'] },
+        { t: 'May be Pvt. Izrail Semyonovich Khazanovich, born 1923 at Ptich, missing in October 1943. Izrail for Ezra is only a guess.', tier: 'lead', src: ['izrail'] }
+      ] },
+    { id: 'tzadokK', name: 'Tzadok Khazanovich', hebrew: 'צדוק', line: 'Khazanovich', tier: 'record', father: 'shimon', mother: 'fruma', role: "Yaakov's brother",
+      summary: 'Brother of Yaakov, remembered on his stone as killed.',
+      facts: [
+        { t: 'Named on Yaakov\'s headstone, marked as killed.', tier: 'record', src: ['stoneYaakov'] },
+        { t: 'May be Pvt. Tsodik Semyonovich Khazanovich, born 1925 at Ptich, missing in December 1944.', tier: 'lead', src: ['tsodik'] }
+      ] },
+    { id: 'girshK', name: 'Girsh Khazanovich', line: 'Khazanovich', tier: 'lead', father: 'shimon', mother: 'fruma', role: "Yaakov's brother", summary: 'Named in a relative\'s tree as a brother of Yaakov. Nothing else is known yet.', facts: [{ t: 'Brother of Yaakov.', tier: 'lead', src: ['tree'] }] },
+    { id: 'mishaK', name: 'Misha Khazanovich', line: 'Khazanovich', tier: 'lead', father: 'shimon', mother: 'fruma', role: "Yaakov's brother", summary: 'Named in a relative\'s tree as a brother of Yaakov. Nothing else is known yet.', facts: [{ t: 'Brother of Yaakov.', tier: 'lead', src: ['tree'] }] },
+    { id: 'sergeyK', name: 'Sergey Khazanovich', line: 'Khazanovich', tier: 'lead', father: 'shimon', mother: 'fruma', role: "Yaakov's brother", summary: 'Named in a relative\'s tree as a brother of Yaakov. Nothing else is known yet.', facts: [{ t: 'Brother of Yaakov.', tier: 'lead', src: ['tree'] }] },
+    { id: 'sheftel', name: 'Aleksandr (Sheftel) Benyukhis', hebrew: 'שעפטיל בן לייביל', years: '1937 to 1997', line: 'Benyukhis', tier: 'record', father: 'leib', mother: 'tuba', photo: 'stones', role: "David's brother",
+      summary: 'Great-uncle. Evacuated from Kiev as a small boy. He lies in Queens beside his mother.',
+      facts: [
+        { t: 'Born 24 August 1937, died 24 October 1997. Buried at Montefiore Cemetery, Queens.', tier: 'record', src: ['stoneSheftel'] },
+        { t: 'Listed as Aleksandr, born 1937, among the children evacuated from Kiev to Magnitogorsk.', tier: 'record', src: ['evac'] },
+        { t: 'Aleksandr and Sheftel are the same man.', tier: 'memory', src: ['family'] }
+      ] },
+    { id: 'yehudis', name: 'Yehudis Vaisbein', line: 'Vaisbein', tier: 'memory', father: 'borukh', mother: 'reitza', role: "Zhanna's sister", summary: 'Zhanna\'s only sister. She died in Germany.', facts: [{ t: 'Daughter of Borukh and Reitza. Died in Germany.', tier: 'memory', src: ['family'] }] },
+    { id: 'chananiura', name: 'Chana Niura Dymerskaya', line: 'Dymersky', tier: 'memory', father: 'avrum', mother: 'chava', photo: 'tuba', role: "Tuba's sister", summary: 'Tuba\'s younger sister. Her married name is not known.', facts: [{ t: 'Daughter of Avrum and Chava, born after 1914.', tier: 'memory', src: ['family'] }] },
+
     { id: 'yaakov', name: 'Yaakov Eliyahu Khazanovich', hebrew: 'יעקב אליהו בן שמעון וועלוול', years: 'about 1929 to 2018', line: 'Khazanovich', tier: 'record',
       father: 'shimon', mother: 'fruma',
       summary: 'Grandfather. A Lubavitcher chossid, buried in Boston, whose stone carries the names of three brothers who never came home.',
@@ -107,14 +164,14 @@ window.FAMILY = {
         { t: 'A Pyotr Zayer, born 1922 in Rositsa, son of Matvey and Rassya, lived in Leningrad and went missing in July 1941. He may be her much younger brother.', tier: 'lead', src: ['pyotrZ'] }
       ] },
 
-    { id: 'leib', name: 'Leib (Leonid) Benyukhis', hebrew: 'לייביל', line: 'Benyukhis', tier: 'record',
+    { id: 'leib', name: 'Leib (Leonid) Benyukhis', hebrew: 'לייביל', years: 'born 1908', line: 'Benyukhis', tier: 'record',
       father: 'dovid', mother: 'rochel',
-      summary: 'Great-grandfather, of Kiev. Leibel shares his name.',
+      summary: 'Great-grandfather, of Kiev. A decorated soldier of the war. Leibel shares his name.',
       facts: [
         { t: 'Listed as Leonid, father of two boys evacuated from Kiev to Magnitogorsk by 1942. He was not with them.', tier: 'record', src: ['evac'] },
         { t: 'His son\'s headstone gives his name as Leibel.', tier: 'record', src: ['stoneSheftel'] },
         { t: 'Died in the Soviet Union.', tier: 'memory', src: ['family'] },
-        { t: 'May be Guards Junior Sergeant Leonid Davydievich "Benyukhin", born 1908, drafted in Kiev in 1941 and awarded the medal "For Courage" in April 1945. The surname differs by one letter.', tier: 'lead', src: ['medal'] }
+        { t: 'Guards Junior Sergeant, born 1908, drafted in Kiev in 1941 and awarded the medal "For Courage" in April 1945. The award sheet spells the surname Benyukhin, one letter off. The family confirmed in December 2026 that this is him.', tier: 'record', src: ['medal', 'family'] }
       ] },
 
     { id: 'tuba', name: 'Tuba (Tatiyana) Dymerskaya', hebrew: 'טובא בת אברהם שעפטיל וחוה', years: '1914 to 2001', line: 'Dymersky', tier: 'record',
@@ -236,9 +293,9 @@ window.FAMILY = {
       ], tier: 'memory', src: ['family', 'yahad'] },
     { id: 'leib', kicker: 'Benyukhis', title: 'One letter away from a medal', person: 'leib',
       body: [
-        'Why was Leib not with his wife and sons in Magnitogorsk? An award sheet from April 1945 may answer it. Guards Junior Sergeant Leonid Davydievich Benyukhin, born 1908, Jewish, drafted in Kiev in 1941, company clerk in a mechanized brigade, is commended for holding the line in March 1945 and for fighting his way out of an ambush while carrying staff papers. He received the medal "For Courage".',
-        'Leonid, son of David, from Kiev, at the front since 1941. The surname ends in n where ours ends in s. No other Leonid of either spelling is in the database. The home address on the sheet, which would settle it, is blanked out online.'
-      ], tier: 'lead', src: ['medal', 'evac'] }
+        'Why was Leib not with his wife and sons in Magnitogorsk? An award sheet from April 1945 answers it. Guards Junior Sergeant Leonid Davydievich Benyukhin, born 1908, Jewish, drafted in Kiev in 1941, company clerk in a mechanized brigade, is commended for holding the line in March 1945 and for fighting his way out of an ambush while carrying staff papers. He received the medal "For Courage".',
+        'Leonid, son of David, from Kiev, at the front since 1941. The clerk ended the surname in n where ours ends in s. Asked whether his father was born around 1908 and decorated, the family answered in one word: yes.'
+      ], tier: 'record', src: ['medal', 'evac', 'family'] }
   ],
 
   places: [
@@ -267,7 +324,7 @@ window.FAMILY = {
   questions: [
     'Does any paper name Yaakov together with Aron, Izrail and Tsodik Khazanovich of Ptich?',
     'What does Roza\'s headstone say? Her Hebrew name and her father\'s are on it.',
-    'Where and when did Leib Benyukhis die, and is the 1945 medal his?',
+    'Where and when did Leib Benyukhis die?',
     'Who can file Pages of Testimony for Dovid and Rochel Benyukhis of Pohrebyshche?',
     'Was Iosip Levinshtein of Berdichev, born 1907, Reitza\'s brother?',
     'Was Zhanna born in 1939 or in September 1940?',

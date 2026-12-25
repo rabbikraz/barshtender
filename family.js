@@ -29,60 +29,168 @@
   document.getElementById('nLead').textContent = counts.lead + ' people so far.';
   document.getElementById('updated').textContent = F.updated;
 
-  /* ---------- chart ---------- */
-  var COL = 232, NODE_W = 196, ROW = 74, TOP = 26;
-  var pos = {}, nextRow = 0, maxGen = 0;
-  function place(id, gen) {
-    var p = byId[id];
-    if (!p) return null;
-    maxGen = Math.max(maxGen, gen);
-    var ys = [];
-    [p.father, p.mother].forEach(function (pid) {
-      if (pid && byId[pid]) ys.push(place(pid, gen + 1));
-    });
-    var y = ys.length ? (ys[0] + ys[ys.length - 1]) / 2 : nextRow++;
-    pos[id] = { gen: gen, row: y };
-    return y;
-  }
-  place('leibel', 0);
-
-  var chart = document.getElementById('chartRoot');
-  var W = maxGen * COL + NODE_W, H = TOP + nextRow * ROW;
-  chart.style.width = W + 'px';
-  chart.style.height = H + 'px';
-  var lines = svg('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
-  chart.appendChild(lines);
-
-  var GEN = ['Leibel', 'Parents', 'Grandparents', 'Great-grandparents', '2nd great', '3rd great', '4th great'];
-  for (var g = 0; g <= maxGen; g++) {
-    var lab = el('span', { class: 'fam-gen' }, GEN[g] || '');
-    lab.style.left = g * COL + 'px';
-    chart.appendChild(lab);
-  }
-
-  function nodeY(id) { return TOP + pos[id].row * ROW + 4; }
-  Object.keys(pos).forEach(function (id) {
-    var p = byId[id], at = pos[id];
-    var b = el('button', { type: 'button', class: 'fam-node' + (p.living ? ' is-living' : ' t-' + p.tier), 'data-id': id });
-    b.style.left = at.gen * COL + 'px';
-    b.style.top = nodeY(id) + 'px';
-    b.appendChild(el('b', null, p.name));
-    b.appendChild(el('small', null, p.living ? 'Living' : (p.years ? p.years + ' · ' : '') + TIER[p.tier]));
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { openPerson(id); });
-    chart.appendChild(b);
-    [p.father, p.mother].forEach(function (pid) {
-      if (!pid || !pos[pid]) return;
-      var x1 = at.gen * COL + NODE_W, y1 = nodeY(id) + 25;
-      var x2 = pos[pid].gen * COL, y2 = nodeY(pid) + 25, mx = (x1 + x2) / 2;
-      var t = byId[pid].living ? 'muted' : byId[pid].tier;
-      lines.appendChild(svg('path', {
-        d: 'M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + x2,
-        fill: 'none', stroke: cssVar('--' + t) || '#9b97b3', 'stroke-opacity': t === 'muted' ? 0.4 : 0.55,
-        'stroke-width': 1.4, 'stroke-dasharray': t === 'lead' ? '4 4' : (t === 'muted' ? '1 4' : '')
-      }));
-    });
+  /* ---------- family links ---------- */
+  var kids = {}, spouses = {};
+  function link(map, a, b) { (map[a] = map[a] || []).indexOf(b) < 0 && map[a].push(b); }
+  F.people.forEach(function (p) {
+    if (p.father && byId[p.father]) link(kids, p.father, p.id);
+    if (p.mother && byId[p.mother]) link(kids, p.mother, p.id);
+    if (p.father && p.mother && byId[p.father] && byId[p.mother]) { link(spouses, p.father, p.mother); link(spouses, p.mother, p.father); }
+    (p.spouse || []).forEach(function (sid) { if (byId[sid]) { link(spouses, p.id, sid); link(spouses, sid, p.id); } });
   });
+  function siblings(id) {
+    var p = byId[id], out = [];
+    F.people.forEach(function (c) {
+      if (c.id !== id && ((p.father && c.father === p.father) || (p.mother && c.mother === p.mother))) out.push(c.id);
+    });
+    return out;
+  }
+  function tierOf(p) { return p.living ? 'living' : p.tier; }
+  function subline(p) { return p.living ? (p.role ? p.role + ' · Living' : 'Living') : (p.years ? p.years + ' · ' : '') + TIER[p.tier]; }
+
+  /* ---------- chart: the chosen person in the middle, parents to the right, children to the left ---------- */
+  var COL = 232, NODE_W = 196, ROW = 74, TOP = 26;
+  var chart = document.getElementById('chartRoot');
+  var center = 'leibel';
+
+  function layout(id, next) {
+    var rows = {}, n = 0, depth = 0;
+    (function walk(pid, gen) {
+      depth = Math.max(depth, gen);
+      var ys = next(pid).map(function (q) { return walk(q, gen + 1); });
+      var y = ys.length ? (ys[0] + ys[ys.length - 1]) / 2 : n++;
+      rows[pid] = { gen: gen, row: y };
+      return y;
+    })(id, 0);
+    return { rows: rows, count: n, depth: depth };
+  }
+
+  function drawChart() {
+    var c = byId[center];
+    var up = layout(center, function (pid) { var p = byId[pid]; return [p.father, p.mother].filter(function (x) { return x && byId[x]; }); });
+    var down = layout(center, function (pid) { return kids[pid] || []; });
+    var shiftUp = Math.max(0, down.rows[center].row - up.rows[center].row);
+    var shiftDown = Math.max(0, up.rows[center].row - down.rows[center].row);
+    var pos = {};
+    Object.keys(up.rows).forEach(function (id) { pos[id] = { col: down.depth + up.rows[id].gen, row: up.rows[id].row + shiftUp }; });
+    Object.keys(down.rows).forEach(function (id) { if (id !== center) pos[id] = { col: down.depth - down.rows[id].gen, row: down.rows[id].row + shiftDown }; });
+    var rowsN = Math.max(up.count + shiftUp, down.count + shiftDown);
+    var W = (down.depth + up.depth) * COL + NODE_W, H = TOP + rowsN * ROW;
+
+    chart.textContent = '';
+    chart.style.width = W + 'px';
+    chart.style.height = H + 'px';
+    var lines = svg('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+    chart.appendChild(lines);
+    var UP = ['', 'Parents', 'Grandparents', 'Great-grandparents', '2nd great', '3rd great', '4th great'];
+    var DOWN = ['', 'Children', 'Grandchildren', 'Great-grandchildren', '2nd great-grandchildren'];
+    for (var col = 0; col <= down.depth + up.depth; col++) {
+      var g = col - down.depth;
+      var lab = el('span', { class: 'fam-gen' }, g === 0 ? 'At the center' : (g > 0 ? UP[g] : DOWN[-g]) || '');
+      lab.style.left = col * COL + 'px';
+      chart.appendChild(lab);
+    }
+    function ny(id) { return TOP + pos[id].row * ROW + 4; }
+    function wire(a, b, t) { /* a is left of b */
+      var x1 = pos[a].col * COL + NODE_W, y1 = ny(a) + 25, x2 = pos[b].col * COL, y2 = ny(b) + 25, mx = (x1 + x2) / 2;
+      lines.appendChild(svg('path', {
+        d: 'M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + x2, fill: 'none',
+        stroke: t === 'living' ? '#f2eee8' : cssVar('--' + t), 'stroke-opacity': t === 'living' ? 0.3 : 0.55,
+        'stroke-width': 1.4, 'stroke-dasharray': t === 'lead' ? '4 4' : ''
+      }));
+    }
+    Object.keys(pos).forEach(function (id) {
+      var p = byId[id];
+      var b = el('button', { type: 'button', class: 'fam-node ' + (p.living ? 'is-living' : 't-' + p.tier) + (id === center ? ' is-center' : ''), 'data-id': id, 'aria-pressed': 'false' });
+      b.style.left = pos[id].col * COL + 'px';
+      b.style.top = ny(id) + 'px';
+      b.appendChild(el('b', null, p.name));
+      b.appendChild(el('small', null, subline(p)));
+      b.addEventListener('click', function () { openPerson(id); });
+      chart.appendChild(b);
+    });
+    Object.keys(up.rows).forEach(function (id) {
+      var p = byId[id];
+      [p.father, p.mother].forEach(function (pid) { if (pid && pos[pid]) wire(id, pid, tierOf(byId[pid])); });
+    });
+    Object.keys(down.rows).forEach(function (id) {
+      (kids[id] || []).forEach(function (kid) { wire(kid, id, tierOf(byId[kid])); });
+    });
+
+    document.getElementById('centerName').textContent = c.name;
+    var hint = document.getElementById('centerHint');
+    var alone = Object.keys(pos).length === 1;
+    hint.textContent = alone ? 'We do not have parents or children recorded for ' + c.name.split(' ')[0] + ' yet. Open the name to see husband, wife, brothers and sisters.' : 'Parents run to the right, children to the left. Choose any name to see the evidence or to put that person at the center.';
+    document.getElementById('centerReset').hidden = center === 'leibel';
+    var frame = chart.parentNode, node = chart.querySelector('.is-center');
+    if (node) frame.scrollLeft = Math.max(0, node.offsetLeft - (frame.clientWidth - NODE_W) / 2 + 26);
+  }
+
+  function setCenter(id, quiet) {
+    if (!byId[id]) return;
+    center = id;
+    drawChart();
+    if (!quiet) { try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+  }
+  document.getElementById('centerReset').addEventListener('click', function () { setCenter('leibel'); });
+
+  /* ---------- find yourself ---------- */
+  var ALL = window.FAMILY_ALL || [];
+  var index = [];
+  var seen = {};
+  ALL.forEach(function (e) { if (e.id) seen[e.id] = e; });
+  F.people.forEach(function (p) {
+    index.push({ key: (p.name + ' ' + (p.hebrew || '')).toLowerCase(), id: p.id, name: p.name, sub: p.id === 'leibel' ? 'This page starts with him' : (seen[p.id] ? relText(seen[p.id]) : (p.role || '')) });
+  });
+  ALL.forEach(function (e) {
+    if (e.id) return;
+    index.push({ key: e.n.toLowerCase().replace(/"/g, ''), entry: e, name: e.n, sub: relText(e) });
+  });
+  function relText(e) {
+    var side = e.s === 'P' ? ", on his father's side" : e.s === 'M' ? ", on his mother's side" : '';
+    return e.r === 'Self' ? 'Leibel himself' : "Leibel's " + e.r.charAt(0).toLowerCase() + e.r.slice(1) + side;
+  }
+  var input = document.getElementById('findInput'), results = document.getElementById('findResults'), card = document.getElementById('findCard');
+  function search() {
+    var q = input.value.trim().toLowerCase().replace(/"/g, '');
+    results.textContent = ''; card.hidden = true;
+    if (q.length < 2) return;
+    var words = q.split(/\s+/);
+    var hits = index.filter(function (it) { return words.every(function (w) { return it.key.indexOf(w) >= 0; }); });
+    hits.slice(0, 14).forEach(function (it) {
+      var li = el('li');
+      var b = el('button', { type: 'button' });
+      b.appendChild(el('b', null, it.name));
+      b.appendChild(el('span', null, it.sub));
+      b.addEventListener('click', function () { choose(it); });
+      li.appendChild(b); results.appendChild(li);
+    });
+    if (!hits.length) results.appendChild(el('li', { class: 'fam-find-none' }, 'Nobody by that name yet. Try another spelling, or tell Leibel who is missing.'));
+    else if (hits.length > 14) results.appendChild(el('li', { class: 'fam-find-none' }, (hits.length - 14) + ' more. Keep typing to narrow it down.'));
+  }
+  function choose(it) {
+    results.textContent = '';
+    if (it.id) {
+      card.hidden = true;
+      setCenter(it.id);
+      document.getElementById('chart').scrollIntoView();
+      return;
+    }
+    var e = it.entry;
+    card.textContent = '';
+    card.appendChild(el('span', { class: 'fam-tag lead' }, "From a relative's tree"));
+    card.appendChild(el('h3', null, e.n));
+    card.appendChild(el('p', { class: 'rel' }, relText(e) + '.'));
+    var bits = [];
+    if (e.b || e.d) bits.push((e.b ? 'Born ' + e.b : '') + (e.b && e.d ? ', died ' : (e.d ? 'Died ' : '')) + (e.d || ''));
+    if (e.p) bits.push(e.p);
+    if (bits.length) card.appendChild(el('p', { class: 'yrs' }, bits.join(' · ')));
+    card.appendChild(el('p', null, 'You are in the family. We know how you are related to Leibel, but your own parents are not in our notes yet, so the chart cannot be drawn around you. Send Leibel your parents\' and grandparents\' names and it will be.'));
+    card.hidden = false;
+  }
+  input.addEventListener('input', search);
+  document.getElementById('findForm').addEventListener('submit', function (ev) { ev.preventDefault(); search(); });
+  document.getElementById('nAll').textContent = String(index.length);
 
   /* ---------- person sheet ---------- */
   var sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), body = document.getElementById('sheetBody');
@@ -120,6 +228,7 @@
     body.textContent = '';
     body.appendChild(el('span', { class: 'fam-tag ' + (p.living ? 'living' : p.tier) }, (p.living ? 'Living' : TIER[p.tier]) + (p.line ? ' · ' + p.line : '')));
     body.appendChild(el('h3', null, p.name));
+    if (p.living && !p.summary) body.appendChild(el('p', { class: 'sum' }, (p.role || 'Family') + '. Living, so dates are left off this page.'));
     if (p.hebrew) { var h = el('p', { class: 'heb', lang: 'he', dir: 'rtl' }, p.hebrew); body.appendChild(h); }
     if (p.years) body.appendChild(el('p', { class: 'yrs' }, p.years));
     if (p.summary) body.appendChild(el('p', { class: 'sum' }, p.summary));
@@ -135,8 +244,15 @@
     body.appendChild(ul);
     var kin = el('div', { class: 'fam-kin' });
     [[p.father, 'Father'], [p.mother, 'Mother']].forEach(function (k) { var b = k[0] && kinButton(k[0], k[1]); if (b) kin.appendChild(b); });
-    F.people.forEach(function (c) { if (c.father === id || c.mother === id) { var b = kinButton(c.id, 'Child'); if (b) kin.appendChild(b); } });
+    (spouses[id] || []).forEach(function (sid) { var b = kinButton(sid, byId[sid].role && /^Engaged/.test(byId[sid].role) || p.role && /^Engaged/.test(p.role) ? 'Engaged to' : 'Married to'); if (b) kin.appendChild(b); });
+    siblings(id).forEach(function (sid) { var b = kinButton(sid, 'Brother or sister'); if (b) kin.appendChild(b); });
+    (kids[id] || []).forEach(function (cid) { var b = kinButton(cid, 'Child'); if (b) kin.appendChild(b); });
     if (kin.children.length) body.appendChild(kin);
+    if (id !== center) {
+      var cb = el('button', { type: 'button', class: 'fam-center-btn' }, 'Put ' + p.name.split(/[ ,(]/)[0] + ' at the center of the chart');
+      cb.addEventListener('click', function () { closeSheet(); setCenter(id); document.getElementById('chart').scrollIntoView(); });
+      body.appendChild(cb);
+    }
 
     document.querySelectorAll('.fam-node[aria-pressed]').forEach(function (n) { n.setAttribute('aria-pressed', n.getAttribute('data-id') === id ? 'true' : 'false'); });
     if (!sheet.classList.contains('is-open')) lastFocus = document.activeElement;
@@ -154,6 +270,10 @@
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+  var start = (location.hash || '').slice(1);
+  setCenter(byId[start] ? start : 'leibel', true);
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (byId[h] && h !== center) setCenter(h, true); });
 
   /* ---------- stories ---------- */
   var stories = document.getElementById('storiesRoot');

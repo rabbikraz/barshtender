@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khazanovich family record</title>
-    <meta name="claude:search" content="A family history page for four Jewish family lines from Vitebsk, Berdichev, Kiev and Pohrebyshche. Browse an ancestor chart, open each person to see what a record, a headstone or family memory says about them, read five short stories, and see the towns on a map. Dark page with Hebrew headstone lettering. Also called a family tree or genealogy site.">
+    <meta name="claude:search" content="A family history page for eight Jewish family lines from Vitebsk, Berdichev, Kiev and Pohrebyshche. Search for a relative by name, put anyone at the center of the family chart, open each person to see what a record, a headstone or family memory says about them, read five short stories, and see the towns on a map. Dark page with Hebrew headstone lettering. Also called a family tree or genealogy site.">
     <meta name="description" content="What the stones, the lists and the family remember.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#0a0913">
@@ -48,8 +48,19 @@
 
             <section id="chart">
                 <p class="fam-eyebrow">Ancestor chart</p>
-                <h2>Six generations, with the gaps showing</h2>
-                <p class="fam-lede">Read left to right, from Leibel back in time. The stripe on each name shows how we know of that person. Choose a name to see the evidence.</p>
+                <h2>Find yourself, and stand in the middle</h2>
+                <p class="fam-lede">Type your name. If we know your parents, the chart redraws around you. <span id="nAll"></span> relatives are listed so far.</p>
+                <form class="fam-find" id="findForm" role="search">
+                    <label for="findInput">Your name, or anyone's</label>
+                    <input id="findInput" type="search" autocomplete="off" spellcheck="false" placeholder="For example: Fruma, Kislin, Gutkin">
+                </form>
+                <ul class="fam-find-results" id="findResults" aria-live="polite"></ul>
+                <div class="fam-find-card t-lead" id="findCard" hidden></div>
+                <div class="fam-center-bar">
+                    <p><span class="fam-eyebrow" style="margin:0">At the center</span><b id="centerName"></b></p>
+                    <button type="button" id="centerReset" hidden>Back to Leibel</button>
+                </div>
+                <p class="fam-chart-note" id="centerHint" style="margin-top:8px"></p>
                 <div class="fam-chart-frame" tabindex="0" aria-label="Ancestor chart, scrolls sideways">
                     <div class="fam-chart" id="chartRoot"></div>
                 </div>
@@ -105,6 +116,7 @@
     </aside>
 
     <script src="family-data.js"></script>
+    <script src="family-people.js"></script>
     <script src="family.js"></script>
 </body>
 
