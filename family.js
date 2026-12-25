@@ -49,7 +49,7 @@
   function subline(p) { return p.living ? (p.role ? p.role + ' · Living' : 'Living') : (p.years ? p.years + ' · ' : '') + TIER[p.tier]; }
 
   /* ---------- chart: the chosen person in the middle, parents to the right, children to the left ---------- */
-  var COL = 232, NODE_W = 196, ROW = 74, TOP = 26;
+  var COL = 232, NODE_W = 196, ROW = 88, TOP = 26;
   var chart = document.getElementById('chartRoot');
   var center = 'leibel';
 
@@ -106,6 +106,9 @@
       b.style.top = ny(id) + 'px';
       b.appendChild(el('b', null, p.name));
       b.appendChild(el('small', null, subline(p)));
+      (spouses[id] || []).forEach(function (sid) {
+        if (!pos[sid]) b.appendChild(el('small', { class: 'fam-with' }, (/^Engaged/.test(byId[sid].role || '') ? 'engaged to ' : 'with ') + byId[sid].name));
+      });
       b.addEventListener('click', function () { openPerson(id); });
       chart.appendChild(b);
     });
@@ -147,6 +150,7 @@
     index.push({ key: e.n.toLowerCase().replace(/"/g, ''), entry: e, name: e.n, sub: relText(e) });
   });
   function relText(e) {
+    if (e.u) return "In the family tree, most likely by marriage";
     var side = e.s === 'P' ? ", on his father's side" : e.s === 'M' ? ", on his mother's side" : '';
     return e.r === 'Self' ? 'Leibel himself' : "Leibel's " + e.r.charAt(0).toLowerCase() + e.r.slice(1) + side;
   }
@@ -185,7 +189,9 @@
     if (e.b || e.d) bits.push((e.b ? 'Born ' + e.b : '') + (e.b && e.d ? ', died ' : (e.d ? 'Died ' : '')) + (e.d || ''));
     if (e.p) bits.push(e.p);
     if (bits.length) card.appendChild(el('p', { class: 'yrs' }, bits.join(' · ')));
-    card.appendChild(el('p', null, 'You are in the family. We know how you are related to Leibel, but your own parents are not in our notes yet, so the chart cannot be drawn around you. Send Leibel your parents\' and grandparents\' names and it will be.'));
+    card.appendChild(el('p', null, e.u
+      ? 'You are in the family tree, but our notes do not say yet whose husband, wife or relative you are. Tell Leibel and you will be put in your place on the chart.'
+      : 'You are in the family. We know how you are related to Leibel, but your own parents are not in our notes yet, so the chart cannot be drawn around you. Send Leibel your parents\' and grandparents\' names and it will be.'));
     card.hidden = false;
   }
   input.addEventListener('input', search);

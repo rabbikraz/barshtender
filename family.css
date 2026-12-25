@@ -69,6 +69,7 @@ section { padding: clamp(56px, 9vw, 110px) 0 0; }
 .fam-node.is-living { border-left-color: var(--text); }
 .fam-chart-note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
 
+.fam-node .fam-with { color: var(--soft); font-style: italic; }
 .fam-node.is-center { box-shadow: 0 0 0 2px var(--memory); background: #262148; }
 .fam-find { margin-top: 28px; display: grid; gap: 8px; max-width: 560px; }
 .fam-find label { font-size: 13px; font-weight: 700; color: var(--soft); }
